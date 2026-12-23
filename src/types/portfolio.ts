@@ -26,6 +26,7 @@ export interface ProfileData {
   email: string | null;
   phone: string;
   resumeUrl: string;
+  photoUrl: string;
   coreStackRibbon: string[];
   metadata: Array<{ label: string; value: string; href?: string }>;
   socials: SocialLinkSlot[];

@@ -43,7 +43,7 @@ export function EditorialPortrait() {
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
         style={tiltEnabled ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
-        className="relative flex aspect-[4/4.5] w-full flex-col justify-between overflow-hidden rounded-2xl border border-hairline bg-[var(--diag-bg)] p-6 shadow-[var(--shadow-card)] sm:p-8"
+        className="relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-hairline bg-[var(--diag-bg)] p-6 shadow-[var(--shadow-card)] sm:p-7"
       >
         <div
           className="pointer-events-none absolute inset-0"
@@ -69,13 +69,15 @@ export function EditorialPortrait() {
           </span>
         </div>
 
-        <div className="relative z-10 my-auto flex flex-col items-center text-center">
-          <div className="relative flex h-32 w-32 items-center justify-center rounded-2xl border border-accent/35 bg-[var(--diag-panel)] shadow-[0_18px_40px_-18px_var(--accent-cobalt)]">
-            <span className="font-display text-5xl font-bold tracking-[-0.06em] text-[var(--diag-ink)]">
-              A<span className="royal-gradient-text">S</span>
-            </span>
+        <div className="relative z-10 my-5 flex flex-col items-center text-center">
+          <div className="relative w-full max-w-[290px] overflow-hidden rounded-2xl border border-accent/35 bg-[var(--diag-panel)] shadow-[0_22px_48px_-20px_var(--accent-cobalt)] aspect-[4/4.6]">
+            <img
+              src={profileData.photoUrl}
+              alt={`${profileData.fullName} — Java Developer`}
+              className="h-full w-full object-cover object-[50%_22%]"
+            />
           </div>
-          <p className="mt-6 font-display text-2xl font-bold tracking-[-0.03em] text-[var(--diag-ink)]">
+          <p className="mt-5 font-display text-2xl font-bold tracking-[-0.03em] text-[var(--diag-ink)]">
             {profileData.fullName}
           </p>
           <p className="mt-1 font-mono-tech text-[11px] text-accent">

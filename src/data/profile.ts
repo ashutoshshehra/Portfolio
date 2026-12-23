@@ -1,6 +1,7 @@
 import type { ProfileData } from '../types/portfolio';
 
 const RESUME_URL = `${import.meta.env.BASE_URL}Ashutosh_Shehra_Resume.pdf`;
+const PHOTO_URL = `${import.meta.env.BASE_URL}ashutosh-photo.jpg`;
 
 /**
  * Authoritative verified personal profile data for Ashutosh Shehra.
@@ -25,6 +26,7 @@ export const profileData: ProfileData = {
   email: null,
   phone: '+91 78983 74572',
   resumeUrl: RESUME_URL,
+  photoUrl: PHOTO_URL,
   coreStackRibbon: [
     'Java 21',
     'Spring Boot',

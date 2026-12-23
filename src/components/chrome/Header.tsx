@@ -113,16 +113,19 @@ export function Header({ theme, onToggleTheme }: HeaderProps) {
         )}
       >
         <div className="layout-shell flex items-center justify-between gap-4">
-          {/* Left personal monogram */}
+          {/* Left personal portrait logo */}
           <button
             type="button"
             onClick={handleLogo}
             aria-label="Ashutosh Shehra — back to top"
             className="group flex items-center gap-2.5"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-hairline bg-[var(--bg-glass)] font-display text-xs font-bold tracking-[-0.04em] text-ink backdrop-blur-xl transition-colors group-hover:border-accent">
-              <span>A</span>
-              <span className="text-accent">S</span>
+            <span className="relative h-9 w-9 overflow-hidden rounded-full border border-hairline bg-surface shadow-[0_0_0_1px_var(--accent-soft)] transition-all group-hover:border-accent">
+              <img
+                src={profileData.photoUrl}
+                alt={profileData.fullName}
+                className="h-full w-full object-cover object-[50%_28%]"
+              />
             </span>
             <span className="hidden text-sm font-semibold tracking-[-0.02em] text-ink xl:inline">
               {profileData.fullName}

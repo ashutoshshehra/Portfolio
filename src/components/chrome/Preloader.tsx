@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { profileData } from '../../data/profile';
 import { EASE_EDITORIAL } from '../../lib/motion';
 
 const SESSION_KEY = 'as-royal-preloader-seen';
@@ -79,10 +80,17 @@ export function Preloader() {
           </div>
 
           <div className="flex flex-col items-center justify-center text-center">
-            <div className="font-display text-[clamp(3.6rem,9vw,6.4rem)] font-bold leading-none tracking-[-0.06em] text-ink">
-              A<span className="royal-gradient-text">S</span>
+            <div className="h-28 w-28 overflow-hidden rounded-full border-2 border-accent/60 bg-surface shadow-[0_0_40px_-8px_var(--accent-cobalt)] md:h-32 md:w-32">
+              <img
+                src={profileData.photoUrl}
+                alt={profileData.fullName}
+                className="h-full w-full object-cover object-[50%_26%]"
+              />
             </div>
-            <p className="meta-label mt-3 text-[10px] text-ink-muted">
+            <p className="mt-5 font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+              {profileData.fullName}
+            </p>
+            <p className="meta-label mt-1.5 text-[10px] text-ink-muted">
               Java Developer · Software Engineer
             </p>
           </div>
