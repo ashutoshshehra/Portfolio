@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-band: var(--bg-band);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-hairline: var(--border-hairline);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent-cobalt);
+  --color-violet: var(--accent-violet);
+  --color-cyan: var(--accent-cyan);
+  --color-accent-soft: var(--accent-soft);
+}
+
+/* =========================================================
+   ELECTRIC ROYAL — MIDNIGHT SOVEREIGN (DARK DEFAULT)
+   Deep midnight navy · Electric cobalt · Royal violet · Subtle cyan
+   ========================================================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #05070D;
+  --bg-band: #0A0F1C;
+  --bg-surface: #0F1629;
+  --bg-elevated: #161F38;
+  --bg-glass: rgba(10, 15, 28, 0.74);
+
+  --border-hairline: rgba(214, 226, 255, 0.09);
+  --border-strong: rgba(214, 226, 255, 0.2);
+
+  --ink-primary: #F2F5FC;
+  --ink-secondary: #9CA8C2;
+  --ink-muted: #677491;
+
+  --accent-cobalt: #3B6CFF;
+  --accent-cobalt-hover: #5582FF;
+  --accent-violet: #7C5CFF;
+  --accent-cyan: #22D3EE;
+  --accent-ink: #F7F9FF;
+  --accent-soft: rgba(59, 108, 255, 0.14);
+  --violet-soft: rgba(124, 92, 255, 0.14);
+  --cyan-soft: rgba(34, 211, 238, 0.12);
+
+  --selection-bg: #3B6CFF;
+  --selection-ink: #F7F9FF;
+  --grain-opacity: 0.022;
+  --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.78);
+
+  /* Architecture Diagram Tokens (Dark) */
+  --diag-bg: #080C17;
+  --diag-panel: #0E1424;
+  --diag-grid: rgba(148, 175, 240, 0.06);
+  --diag-line: rgba(148, 175, 240, 0.22);
+  --diag-line-soft: rgba(148, 175, 240, 0.1);
+  --diag-ink: #F2F5FC;
+  --diag-muted: #7C8BAA;
+  --diag-node: #121A30;
+}
+
+/* =========================================================
+   ELECTRIC ROYAL — PORCELAIN & COBALT (LIGHT THEME)
+   Cool porcelain white · Deep navy ink · Royal cobalt · Iris violet
+   ========================================================= */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F6F8FC;
+  --bg-band: #ECEFF7;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #E4EAF5;
+  --bg-glass: rgba(246, 248, 252, 0.82);
+
+  --border-hairline: rgba(11, 18, 36, 0.1);
+  --border-strong: rgba(11, 18, 36, 0.22);
+
+  --ink-primary: #0B1224;
+  --ink-secondary: #414D69;
+  --ink-muted: #677491;
+
+  --accent-cobalt: #1E4ED8;
+  --accent-cobalt-hover: #173EB0;
+  --accent-violet: #5B3FD9;
+  --accent-cyan: #0891B2;
+  --accent-ink: #F8FAFF;
+  --accent-soft: rgba(30, 78, 216, 0.1);
+  --violet-soft: rgba(91, 63, 217, 0.1);
+  --cyan-soft: rgba(8, 145, 178, 0.1);
+
+  --selection-bg: #1E4ED8;
+  --selection-ink: #F8FAFF;
+  --grain-opacity: 0.012;
+  --shadow-card: 0 22px 54px -30px rgba(11, 18, 36, 0.16);
+
+  /* Architecture Diagram Tokens (Light Porcelain Blueprint) */
+  --diag-bg: #EBF0FA;
+  --diag-panel: #FFFFFF;
+  --diag-grid: rgba(11, 18, 36, 0.055);
+  --diag-line: rgba(11, 18, 36, 0.22);
+  --diag-line-soft: rgba(11, 18, 36, 0.1);
+  --diag-ink: #0B1224;
+  --diag-muted: #52607D;
+  --diag-node: #FFFFFF;
+}
+
+html.theme-transitioning,
+html.theme-transitioning body,
+html.theme-transitioning section,
+html.theme-transitioning header,
+html.theme-transitioning footer,
+html.theme-transitioning div,
+html.theme-transitioning a,
+html.theme-transitioning button,
+html.theme-transitioning span {
+  transition-property: background-color, border-color, color, fill, stroke !important;
+  transition-duration: 360ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--selection-ink);
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--accent-cobalt);
+    outline-offset: 4px;
+  }
+
+  a,
+  button {
+    cursor: pointer;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-cobalt);
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-editorial {
+    font-family: var(--font-editorial);
+  }
+
+  .font-mono-tech {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3.3rem, 9.6vw, 8.6rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+  }
+
+  .display-section {
+    font-family: var(--font-display);
+    font-size: clamp(2.05rem, 4.4vw, 3.9rem);
+    line-height: 1.0;
+    letter-spacing: -0.036em;
+    font-weight: 700;
+  }
+
+  .meta-label {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.7rem;
+    line-height: 1.35;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .layout-shell {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  }
+
+  .royal-gradient-text {
+    background: linear-gradient(115deg, var(--accent-cobalt) 0%, var(--accent-violet) 58%, var(--accent-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@keyframes pulse-signal {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-signal {
+  animation: pulse-signal 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-signal,
+  .animate-dash-flow {
+    animation: none;
+  }
+  html.theme-transitioning * {
+    transition-duration: 0.01ms !important;
+  }
+}

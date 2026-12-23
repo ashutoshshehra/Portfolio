@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+*.log
+.DS_Store
+Thumbs.db
+screenshots/
+_backup_pre_electric_royal/
+.env
+.env.*
